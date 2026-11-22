@@ -14,7 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "sayuvi! - Software Engineer",
+  title: {
+    template: "%s | sayuvi!",
+    default: "sayuvi! - Software Engineer",
+  },
   description:
     "sayuvi! - software engineer from Ukraine. Builds backends, breaks binaries, pokes at kernels <3", // TODO: add more description
 };
