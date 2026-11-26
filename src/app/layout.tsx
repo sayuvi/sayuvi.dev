@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Shantell_Sans } from "next/font/google";
-import { cn } from "@/lib/utils";
+import { JetBrains_Mono, Onest, Shippori_Mincho } from "next/font/google";
+import type { ReactNode } from "react";
 import "./globals.css";
 
-const shantellSans = Shantell_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
+const onest = Onest({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-onest",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+});
+
+const shipporiMincho = Shippori_Mincho({
+  weight: ["400", "700"],
+  preload: false,
+  variable: "--font-shippori-mincho",
 });
 
 export const metadata: Metadata = {
@@ -19,22 +26,16 @@ export const metadata: Metadata = {
     default: "sayuvi! - Software Engineer",
   },
   description:
-    "sayuvi! - software engineer from Ukraine. Builds backends, breaks binaries, pokes at kernels <3", // TODO: add more description
+    "sayuvi! - software engineer from Ukraine. Breaks binaries, pokes at kernels <3. Builds quiet, fast software in C/C++, Rust, TypeScript and Python.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      className={cn(
-        "h-full",
-        "antialiased",
-        shantellSans.variable,
-        geistMono.variable,
-        "font-sans",
-      )}
+      className={`${onest.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable}`}
       lang="en"
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
