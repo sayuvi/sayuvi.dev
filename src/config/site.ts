@@ -9,7 +9,8 @@ function resolveSiteUrl(): URL {
 export const siteUrl = resolveSiteUrl();
 
 export const site = {
-  name: "sayuvi",
-  description: "Embedded developer. Quiet, fast software in C/C++, Rust, TypeScript and Python.",
+  name: "sayuvi! - Software Engineer",
+  description:
+    "sayuvi! - software engineer from Ukraine. Breaks binaries, pokes at kernels <3. Builds quiet, fast software in C/C++, Rust, TypeScript and Python.",
   themeColor: "#0b0a09",
 } as const;
