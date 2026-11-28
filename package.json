@@ -2,15 +2,23 @@
   "name": "sayuvi",
   "version": "1.0.1",
   "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "bun": "1.4.2",
+    "node": "26.13.1"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "biome lint .",
     "format": "biome format --write .",
-    "check": "biome check --write .",
-    "check:ci": "biome ci .",
-    "typecheck": "next typegen && tsc --noEmit",
+    "fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "audit": "bun audit",
+    "check": "bun run typecheck && biome ci . && bun test",
     "prepare": "lefthook install"
   },
   "dependencies": {
@@ -42,7 +50,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
   },
-  "packageManager": "bun@1.4.2",
+
   "ignoreScripts": [
     "sharp",
     "unrs-resolver"
