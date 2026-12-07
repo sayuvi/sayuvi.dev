@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Onest, Shippori_Mincho } from "next/font/google";
-import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { site, siteUrl } from "@/config/site";
 import "./globals.css";
@@ -38,9 +37,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  await connection();
-
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html className={`${onest.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable}`} lang="en">
       <body>{children}</body>
