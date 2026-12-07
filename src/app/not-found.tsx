@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1 className="mt-6 text-3xl font-medium tracking-tight">You’ve wandered off the map</h1>
         <p className="mt-3 text-muted-foreground">Looks like this page got lost</p>
         <Link href="/" className="mt-8 inline-block font-mono text-sm hover:text-vermilion">
-          ← 帰る / Back home
+          ← Back home
         </Link>
       </Container>
     </main>
