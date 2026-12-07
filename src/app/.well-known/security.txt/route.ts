@@ -1,8 +1,6 @@
 import { siteUrl } from "@/config/site";
 import { profile } from "@/content/profile";
 
-export const dynamic = "force-dynamic";
-
 const VALID_DAYS = 365;
 
 export function GET() {
