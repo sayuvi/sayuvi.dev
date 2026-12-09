@@ -4,7 +4,7 @@ import { Section } from "@/components/layout/section";
 import { Spotlight } from "@/components/shared/spotlight";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { profile } from "@/content/profile";
-import { Seigaiha } from "../effects/seigaiha";
+import { Seigaiha } from "../graphics/seigaiha";
 
 function Seal() {
   return (
