@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-ARG NODE_VERSION=26
+ARG NODE_VERSION=22
 ARG BUN_VERSION=1.4.5
 
 FROM oven/bun:${BUN_VERSION}-alpine AS bun
@@ -10,7 +10,7 @@ COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json bun.lock* ./
+COPY package.json bunfig.toml bun.lock* ./
 RUN --mount=type=cache,target=/root/.bun/install/cache \
     if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
 
