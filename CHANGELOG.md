@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/sayuvi/sayuvi.dev/compare/v1.1.0...v1.1.1) (2026-12-09)
+
+### Bug Fixes
+
+* update HeroSection to import profile correctly and adjust icon size ([#25](https://github.com/sayuvi/sayuvi.dev/issues/25)) ([f2a5fa0](https://github.com/sayuvi/sayuvi.dev/commit/f2a5fa01599d3b3df2788ceeded9d6330aff35dc))
+
 ## [1.1.0](https://github.com/sayuvi/sayuvi.dev/compare/v1.0.1...v1.1.0) (2026-12-09)
 
 * add @types/bun dependency version 1.4.5 in package.json and bun.lock ([1070c8f](https://github.com/sayuvi/sayuvi.dev/commit/1070c8faff2aa611ed37bbb59a470a62d29eddcf))
