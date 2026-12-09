@@ -3,16 +3,26 @@
 import { ArrowDown02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useRef } from "react";
+import { Container } from "@/components/layout/container";
+import { Clock } from "@/components/shared/clock";
 import { profile } from "@/content/profile";
-import { Container } from "../layout/container";
-import { Clock } from "../shared/clock";
+import { KoiField } from "../effects/koi-field";
+import { Float } from "../effects/loops";
 
 export function HeroSection() {
+  const root = useRef<HTMLElement>(null);
   const pondRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="top" className="relative h-svh min-h-160 overflow-clip">
+    <section ref={root} id="top" className="relative h-svh min-h-160 overflow-clip">
+      <div className="cell-grid absolute inset-0" />
+      <div className="bg-sun absolute inset-0" />
+      <div className="halftone absolute inset-0 opacity-30" />
+      <div data-intro="canvas" className="absolute inset-0">
+        <KoiField pondRef={pondRef} />
+      </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-background via-background/60 to-transparent" />
+
       <Container className="pointer-events-none relative flex h-full flex-col pb-10 md:pb-14">
         <div
           ref={pondRef}
@@ -20,14 +30,16 @@ export function HeroSection() {
           className="relative left-1/2 mt-20 min-h-40 w-screen max-w-none flex-1 -translate-x-1/2 md:mt-24"
         />
 
-        <p className="font-serif text-sm text-muted-foreground">{profile.kana}</p>
+        <p data-intro="kana" className="font-serif text-sm text-muted-foreground">
+          {profile.kana}
+        </p>
 
         <h1
           aria-label={profile.handle}
           className="flex pb-[0.2em] text-[clamp(4rem,21vw,15rem)] leading-[0.82] font-semibold tracking-tighter"
         >
           {profile.handle.split("").map((char, i) => (
-            <span key={i} aria-hidden>
+            <span key={i} data-intro="char" aria-hidden>
               {char}
             </span>
           ))}
@@ -37,7 +49,10 @@ export function HeroSection() {
           {profile.tagline}
         </p>
 
-        <div className="pointer-events-auto mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-5 md:mt-10 md:grid-cols-4">
+        <div
+          data-intro="meta"
+          className="pointer-events-auto mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-5 md:mt-10 md:grid-cols-4"
+        >
           <div>
             <div className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">Focus</div>
             <div className="font-mono text-sm">{profile.focus}</div>
@@ -50,7 +65,9 @@ export function HeroSection() {
             className="flex items-end gap-2 font-mono text-sm hover:text-vermilion md:justify-end"
           >
             Scroll
-            <HugeiconsIcon icon={ArrowDown02Icon} className="size-5" />
+            <Float>
+              <HugeiconsIcon icon={ArrowDown02Icon} className="size-5" />
+            </Float>
           </a>
         </div>
       </Container>
