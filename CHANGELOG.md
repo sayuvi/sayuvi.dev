@@ -1,3 +1,35 @@
+## [1.2.0](https://github.com/sayuvi/sayuvi.dev/compare/v1.1.1...v1.2.0) (2026-12-09)
+
+### Features
+
+* add AboutSection component to Home page layout ([c0e0859](https://github.com/sayuvi/sayuvi.dev/commit/c0e08590e5e27f876f4623322f8e4121ab821449))
+* add AboutSection component with profile facts and visual effects ([03022e2](https://github.com/sayuvi/sayuvi.dev/commit/03022e2e99c5dcf6a1509d189e9dfad38f68bd07))
+* add cell-grid class with background pattern for enhanced layout ([90395eb](https://github.com/sayuvi/sayuvi.dev/commit/90395ebbc8bf4c4e0a94a62b9aa28bcc9af02c52))
+* add Float, Flicker, and Pulse components for animated spans ([50f0030](https://github.com/sayuvi/sayuvi.dev/commit/50f00307e97ddb875c83635f1940bbf12f056ad1))
+* add GSAP and Lenis dependencies for enhanced animations ([efa1994](https://github.com/sayuvi/sayuvi.dev/commit/efa1994bedcc2b198c7ce484572f31f2f82a31ca))
+* add Koi and Pond data structures with related functions for animation ([cbfde3a](https://github.com/sayuvi/sayuvi.dev/commit/cbfde3ae846388e53c70b53d17b0c369211c1fb2))
+* add KoiField component with canvas rendering and GSAP animation integration ([8154c83](https://github.com/sayuvi/sayuvi.dev/commit/8154c83fc426f0da38f1c61a92e975f8c10eff7b))
+* add new background styles and effects for enhanced visual appeal ([e2991a6](https://github.com/sayuvi/sayuvi.dev/commit/e2991a691c4df1029e3b2324eaf2468759b87edc))
+* add noise effect variable to globals.css for enhanced background texture ([df2ca20](https://github.com/sayuvi/sayuvi.dev/commit/df2ca200ed822e84a08ccaa6baec0cd19d50206f))
+* add Reveal component for animated effects ([83300a4](https://github.com/sayuvi/sayuvi.dev/commit/83300a4d838984ed832ec67c91c03914c04a9997))
+* add safeExternalUrl function to validate and return secure external URLs ([3a26c3c](https://github.com/sayuvi/sayuvi.dev/commit/3a26c3c615946b0719b41a541678197e2633844b))
+* add scroll behavior to html and style body with background and font ([cb074d5](https://github.com/sayuvi/sayuvi.dev/commit/cb074d546cf3341697c901c1631e1a3098751863))
+* add ScrollWords component for dynamic word display ([b12ee9f](https://github.com/sayuvi/sayuvi.dev/commit/b12ee9f1017833fe3f7e43cb75e5219f150b2754))
+* add Section components for layout ([3539fa5](https://github.com/sayuvi/sayuvi.dev/commit/3539fa56d0b897789096a73bcff486c22ec51694))
+* add Seigaiha component for decorative background effect ([78bd819](https://github.com/sayuvi/sayuvi.dev/commit/78bd8191262ce1247f2a738e17ba15ccfdbc2bb6))
+* add Spotlight component with pointer tracking for interactive effects ([cf276ea](https://github.com/sayuvi/sayuvi.dev/commit/cf276ea1cacbf4a4a498e6ee908b780786a154b2))
+* add support for reduced motion preference in animations ([9b33012](https://github.com/sayuvi/sayuvi.dev/commit/9b330129b7cac9d76b301e6ccc91fff4db3df000))
+* enhance body styling with selection color and noise effect background ([52c0447](https://github.com/sayuvi/sayuvi.dev/commit/52c04478a738ea87c3cf0c704867be177e72dfe3))
+* enhance HeroSection with improved layout and animation integration ([0626eb4](https://github.com/sayuvi/sayuvi.dev/commit/0626eb4e89864b2cc29f3a548732c4aa2ff626b5))
+* implement Card component with header, title, description, action, content, and footer ([80bb176](https://github.com/sayuvi/sayuvi.dev/commit/80bb176096e811a466b1c0c1a65365eaf72befce))
+* implement Koi renderer with rasterization and painting logic ([bf8606c](https://github.com/sayuvi/sayuvi.dev/commit/bf8606ce3a40260e5a9fccd776d8222ef517c0a2))
+* implement useLoop hook for GSAP animation integration ([9ef4e98](https://github.com/sayuvi/sayuvi.dev/commit/9ef4e984a8d8d5e3a0fa4977262b66fac74ea55b))
+* responsive cell size to globals.css ([db38f5c](https://github.com/sayuvi/sayuvi.dev/commit/db38f5cf230c0a813393665d82b73285d73c7d84))
+
+### Bug Fixes
+
+* update HeroSection to import profile correctly and adjust icon size ([6616868](https://github.com/sayuvi/sayuvi.dev/commit/66168682d3c3907c3855a43443c80cd1965c7b51))
+
 ## [1.1.1](https://github.com/sayuvi/sayuvi.dev/compare/v1.1.0...v1.1.1) (2026-12-09)
 
 ### Bug Fixes
