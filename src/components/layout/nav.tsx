@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { profile } from "@/content/profile";
 import { Container } from "./container";
@@ -20,9 +21,13 @@ export function Nav() {
     <header ref={header} className="fixed inset-x-0 top-3 z-50 md:top-4">
       <Container className="grid items-center justify-items-center md:grid-cols-[1fr_auto_1fr]">
         <a href="#top" className="hidden items-center gap-2.5 justify-self-start text-sm font-medium md:flex">
-          <span className="grid size-7 place-items-center rounded-md bg-vermilion font-serif text-xs text-white">
-            ゆ
-          </span>
+          <Image
+            src="/images/logo.jpg"
+            alt="Profile"
+            width={30}
+            height={30}
+            className="grid size-7.5 place-items-center rounded-md"
+          />
           {profile.handle}
         </a>
       </Container>
