@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { profile } from "@/content/profile";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { Clock } from "../shared/clock";
 import { Container } from "./container";
 
 const LINKS = [
@@ -61,6 +62,12 @@ export function Nav() {
             );
           })}
         </nav>
+
+        <Clock
+          tz={profile.timezones[0].tz}
+          label={profile.timezones[0].label}
+          className="hidden justify-self-end text-right md:block"
+        />
       </Container>
     </header>
   );
