@@ -8,7 +8,6 @@ import { Container } from "../layout/container";
 import { Clock } from "../shared/clock";
 
 export function HeroSection() {
-  const root = useRef<HTMLElement>(null);
   const pondRef = useRef<HTMLDivElement>(null);
 
   return (
