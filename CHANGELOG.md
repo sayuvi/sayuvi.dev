@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/sayuvi/sayuvi.dev/compare/v1.2.0...v1.3.0) (2026-12-09)
+
+### Features
+
+* add Marquee component with GSAP animation integration ([7c48ee8](https://github.com/sayuvi/sayuvi.dev/commit/7c48ee8d6913d7b280a4695dedc1cf0d7b8f8f7c))
+
 ## [1.2.0](https://github.com/sayuvi/sayuvi.dev/compare/v1.1.1...v1.2.0) (2026-12-09)
 
 ### Features
