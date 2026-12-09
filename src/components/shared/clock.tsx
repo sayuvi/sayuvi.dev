@@ -20,7 +20,7 @@ export function Clock({ tz, label, className }: ClockProps) {
   const time = useSyncExternalStore(
     subscribe,
     () =>
-      new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(
+      new Intl.DateTimeFormat("ha-JP", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(
         new Date(),
       ),
     () => "--:--",
