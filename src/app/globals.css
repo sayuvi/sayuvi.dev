@@ -85,3 +85,10 @@ body::after {
   opacity: 0.07;
   background-image: var(--noise);
 }
+
+.cell-grid {
+  background-image:
+    linear-gradient(to right, rgba(236, 232, 221, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 221, 0.045) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
