@@ -50,7 +50,7 @@ export function HeroSection() {
             className="flex items-end gap-2 font-mono text-sm hover:text-vermilion md:justify-end"
           >
             Scroll
-            <HugeiconsIcon icon={ArrowDown02Icon} />
+            <HugeiconsIcon icon={ArrowDown02Icon} className="size-5" />
           </a>
         </div>
       </Container>
