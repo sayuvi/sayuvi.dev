@@ -181,6 +181,12 @@ body::after {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] {
+    opacity: 1;
+    animation: none;
+  }
+}
 .marquee-mask {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
