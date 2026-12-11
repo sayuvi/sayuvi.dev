@@ -10,7 +10,7 @@ import { languages, toolGroups } from "@/content/stack";
 export function StackSection() {
   return (
     <section id="stack" className="relative overflow-clip border-t border-border py-20 md:py-32">
-      <div className="cell-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,transparent)]" />
+      <div className="cell-grid pointer-events-none absolute inset-0 mask-[linear-gradient(to_bottom,transparent,#000_30%,transparent)]" />
 
       <Container className="relative">
         <div className={sectionGrid}>
@@ -20,8 +20,8 @@ export function StackSection() {
               Languages I write, tools I trust.
             </h2>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              Low level first: C/C++ and Rust for firmware and security tooling, TypeScript and Python for
-              everything around them.
+              Building low-level systems and security utilities with C, C++ and Rust. Shipping web apps and
+              scripts with TypeScript and Python.
             </p>
           </Reveal>
         </div>
