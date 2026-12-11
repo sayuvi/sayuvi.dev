@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
@@ -56,9 +57,13 @@ export function Nav() {
 
   const logo = (
     <>
-      <span className="grid size-7 place-items-center rounded-md bg-vermilion font-serif text-xs text-white">
-        ゆ
-      </span>
+      <Image
+        src="/images/logo.jpg"
+        alt="sayuvi logo"
+        width={28}
+        height={28}
+        className="grid size-7 place-items-center rounded-md"
+      />
       {profile.handle}
     </>
   );
@@ -67,7 +72,7 @@ export function Nav() {
     <header ref={header} data-intro="nav" className="fixed inset-x-0 top-3 z-50 md:top-4">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-3 -z-10 h-[4.5rem] backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_40%,transparent)] md:-top-4 md:h-24"
+        className="pointer-events-none absolute inset-x-0 -top-3 -z-10 h-18 backdrop-blur-md mask-[linear-gradient(to_bottom,black_40%,transparent)] md:-top-4 md:h-24"
       />
       <Container className="grid items-center justify-items-center md:grid-cols-[1fr_auto_1fr]">
         {onHome ? (
