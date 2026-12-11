@@ -1,27 +1,30 @@
 "use client";
 
-import { ArrowDown02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { useRef } from "react";
+import { useGSAP } from "@/animations/core/register";
+import { playHeroIntro } from "@/animations/intro/hero";
+import { KoiField } from "@/components/effects/koi-field";
+import { Float } from "@/components/effects/loops";
 import { Container } from "@/components/layout/container";
 import { Clock } from "@/components/shared/clock";
+import { Icon } from "@/components/ui/icon";
 import { profile } from "@/content/profile";
-import { KoiField } from "../effects/koi-field";
-import { Float } from "../effects/loops";
 
 export function HeroSection() {
   const root = useRef<HTMLElement>(null);
   const pondRef = useRef<HTMLDivElement>(null);
+  useGSAP(() => root.current && playHeroIntro(root.current), { scope: root });
 
   return (
-    <section ref={root} id="top" className="relative h-svh min-h-160 overflow-clip">
+    <section ref={root} id="top" className="relative h-[100svh] min-h-[640px] overflow-clip">
       <div className="cell-grid absolute inset-0" />
       <div className="bg-sun absolute inset-0" />
       <div className="halftone absolute inset-0 opacity-30" />
       <div data-intro="canvas" className="absolute inset-0">
         <KoiField pondRef={pondRef} />
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-background via-background/60 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/60 to-transparent" />
 
       <Container className="pointer-events-none relative flex h-full flex-col pb-10 md:pb-14">
         <div
@@ -66,7 +69,7 @@ export function HeroSection() {
           >
             Scroll
             <Float>
-              <HugeiconsIcon icon={ArrowDown02Icon} className="size-5" />
+              <Icon icon={ArrowDown01Icon} className="size-4" />
             </Float>
           </a>
         </div>

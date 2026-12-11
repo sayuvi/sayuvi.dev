@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-ARG NODE_VERSION=26
+ARG NODE_VERSION=22
 ARG BUN_VERSION=1.4.5
 
 FROM oven/bun:${BUN_VERSION}-alpine AS bun
@@ -12,13 +12,15 @@ WORKDIR /app
 FROM base AS deps
 COPY package.json bun.lock* ./
 RUN --mount=type=cache,target=/root/.bun/install/cache \
-    if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
+    if [ -f bun.lock ]; then bun install --frozen-lockfile --ignore-scripts; else bun install --ignore-scripts; fi
 
 FROM base AS build
 ENV NEXT_TELEMETRY_DISABLED=1
+ARG SITE_URL=https://sayuvi.dev
+ENV SITE_URL=${SITE_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN bun run build
+RUN mkdir -p content/reports public/reports && bun run build
 
 FROM node:${NODE_VERSION}-alpine AS runner
 WORKDIR /app
@@ -28,6 +30,7 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0
 
 COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/content ./content
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 

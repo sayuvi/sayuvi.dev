@@ -16,8 +16,11 @@ export function createSmoothScroll(): () => void {
     if (!anchor) return;
     event.preventDefault();
     const hash = anchor.getAttribute("href") ?? "#";
-    if (hash === "#" || hash === "#top") lenis.scrollTo(0);
-    else lenis.scrollTo(hash, { offset: ANCHOR_OFFSET });
+    if (hash === "#" || hash === "#top") return void lenis.scrollTo(0);
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || -ANCHOR_OFFSET;
+    lenis.scrollTo(target, { offset: -margin });
   };
   document.addEventListener("click", onClick);
 

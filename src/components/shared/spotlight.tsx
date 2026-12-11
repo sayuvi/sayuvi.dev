@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "cn";
 import type { ComponentProps, PointerEvent } from "react";
+import { cn } from "@/lib/utils";
 
 function track(e: PointerEvent<HTMLDivElement>) {
   const el = e.currentTarget;

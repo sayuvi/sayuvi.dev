@@ -1,9 +1,11 @@
+import { connection } from "next/server";
 import { siteUrl } from "@/config/site";
 import { profile } from "@/content/profile";
 
 const VALID_DAYS = 365;
 
-export function GET() {
+export async function GET() {
+  await connection();
   const expires = new Date(Date.now() + VALID_DAYS * 24 * 60 * 60 * 1000).toISOString();
   const body = [
     `Contact: mailto:${profile.email}`,

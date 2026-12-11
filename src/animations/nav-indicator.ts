@@ -5,7 +5,7 @@ const SLIDE_SECONDS = 0.45;
 
 export function trackActiveLink(bar: HTMLElement, highlight: HTMLElement): () => void {
   const place = (animate: boolean) => {
-    const target = bar.querySelector<HTMLElement>('a[aria-current="true"]');
+    const target = bar.querySelector<HTMLElement>('a[aria-current="true"], a[aria-current="page"]');
     if (!target) {
       gsap.to(highlight, { autoAlpha: 0, duration: DURATION.fast, overwrite: "auto" });
       return;

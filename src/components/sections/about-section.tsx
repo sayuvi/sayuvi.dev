@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/effects/reveal";
 import { ScrollWords } from "@/components/effects/scroll-words";
+import { Seigaiha } from "@/components/graphics/seigaiha";
 import { Section } from "@/components/layout/section";
 import { Spotlight } from "@/components/shared/spotlight";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { profile } from "@/content/profile";
-import { Seigaiha } from "../effects/seigaiha";
 
 function Seal() {
   return (

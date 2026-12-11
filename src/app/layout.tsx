@@ -23,12 +23,13 @@ const shipporiMincho = Shippori_Mincho({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: site.name,
+  title: { default: site.name, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   referrer: "strict-origin-when-cross-origin",
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: { title: site.name, description: site.description, type: "website", siteName: site.name },
+  alternates: { types: { "application/rss+xml": "/reports/feed.xml" } },
   twitter: { card: "summary", title: site.name, description: site.description },
 };
 
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html className={`${onest.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable}`} lang="en">
+    <html lang="en" className={`${onest.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -1,6 +1,7 @@
-import { cn } from "cn";
 import type { ReactNode } from "react";
-import { Container } from "./container";
+import { Reveal } from "@/components/effects/reveal";
+import { Container } from "@/components/layout/container";
+import { cn } from "@/lib/utils";
 
 export const sectionGrid =
   "grid gap-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[240px_minmax(0,1fr)]";
@@ -14,10 +15,12 @@ interface SectionAsideProps {
 export function SectionAside({ label, kanji, children }: SectionAsideProps) {
   return (
     <div className="md:sticky md:top-28 md:self-start">
-      {children ?? <div className="font-serif text-6xl leading-none md:text-7xl lg:text-8xl">{kanji}</div>}
-      <div className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-        {label}
-      </div>
+      <Reveal>
+        {children ?? <div className="font-serif text-6xl leading-none md:text-7xl lg:text-8xl">{kanji}</div>}
+        <div className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          {label}
+        </div>
+      </Reveal>
     </div>
   );
 }

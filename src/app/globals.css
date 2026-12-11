@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @theme inline {
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
@@ -20,6 +18,9 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-vermilion: var(--vermilion);
+  --color-violet: var(--violet);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --radius-md: 0.5rem;
@@ -28,21 +29,26 @@
 }
 
 :root {
-  --background: oklch(0.1456 0.0028 68.55);
-  --foreground: oklch(0.9311 0.0153 90.24);
-  --card: oklch(0.1747 0.0052 67.47);
-  --card-foreground: oklch(0.9311 0.0153 90.24);
-  --primary: oklch(0.9311 0.0153 90.24);
-  --primary-foreground: oklch(0.1456 0.0028 68.55);
-  --secondary: oklch(0.2102 0.0066 78.18);
-  --secondary-foreground: oklch(0.9311 0.0153 90.24);
-  --muted: oklch(0.2102 0.0066 78.18);
-  --muted-foreground: oklch(0.614 0.0245 89.87);
-  --border: oklch(0.2531 0.0118 84.57);
-  --ring: oklch(0.6599 0.1887 32.15);
-  --vermilion: oklch(0.6599 0.1887 32.15);
-  --paper: oklch(0.9492 0.0111 89.72);
-  --ink: oklch(0.1831 0.0085 84.57);
+  --background: #0b0a09;
+  --foreground: #ece8dd;
+  --card: #12100e;
+  --card-foreground: #ece8dd;
+  --primary: #ece8dd;
+  --primary-foreground: #0b0a09;
+  --secondary: #1a1815;
+  --secondary-foreground: #ece8dd;
+  --muted: #1a1815;
+  --muted-foreground: #8a8474;
+  --border: #25221c;
+  --ring: #ef5a40;
+  --vermilion: #ef5a40;
+  --violet: #a48bd6;
+  --teal: #4fb3a5;
+  --gold: #d6b23f;
+  --paper: #f1eee6;
+  --ink: #14120e;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --cell: 10px;
 
@@ -50,18 +56,11 @@
 }
 
 @media (min-width: 768px) {
-  :root {
-    --cell: 12px;
-  }
+  :root { --cell: 12px; }
 }
 
-* {
-  border-color: var(--border);
-}
-
-html {
-  scroll-behavior: auto;
-}
+* { border-color: var(--border); }
+html { scroll-behavior: auto; }
 
 body {
   background: var(--background);
@@ -71,10 +70,7 @@ body {
   overflow-x: clip;
 }
 
-::selection {
-  background: var(--vermilion);
-  color: #fff;
-}
+::selection { background: var(--vermilion); color: #fff; }
 
 body::after {
   content: "";
@@ -116,16 +112,10 @@ body::after {
 }
 
 .bg-sun {
-  background: radial-gradient(
-    40% 55% at 50% 110%,
-    color-mix(in srgb, var(--vermilion) 35%, transparent),
-    transparent 70%
-  );
+  background: radial-gradient(40% 55% at 50% 110%, color-mix(in srgb, var(--vermilion) 35%, transparent), transparent 70%);
 }
 
-.grain-paper {
-  position: relative;
-}
+.grain-paper { position: relative; }
 .grain-paper::after {
   content: "";
   position: absolute;
@@ -141,11 +131,8 @@ body::after {
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
 
-.glow {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
+
+.glow { position: relative; isolation: isolate; overflow: hidden; }
 .glow::before {
   content: "";
   position: absolute;
@@ -159,34 +146,23 @@ body::after {
     transparent 65%
   );
 }
-.glow:hover::before {
-  opacity: 1;
-}
+.glow:hover::before { opacity: 1; }
 
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 
 [data-intro] {
   opacity: 0;
   animation: intro-fallback 0.5s ease 1.2s forwards;
 }
 @keyframes intro-fallback {
-  to {
-    opacity: 1;
-    visibility: visible;
-  }
+  to { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] { opacity: 1; animation: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-intro] {
-    opacity: 1;
-    animation: none;
-  }
-}
 .marquee-mask {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
