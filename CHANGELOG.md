@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/sayuvi/sayuvi.dev/compare/v1.4.0...v1.4.1) (2026-12-11)
+
+### Bug Fixes
+
+* correct mask-image syntax in StackSection component ([513892b](https://github.com/sayuvi/sayuvi.dev/commit/513892b4f2ffbcee8bbddf4239f8b862b149923b))
+* improve readability of text in StackSection component ([2eacf37](https://github.com/sayuvi/sayuvi.dev/commit/2eacf370f9fbe058ade874d37534f2c4c8259eb7))
+
 ## [1.4.0](https://github.com/sayuvi/sayuvi.dev/compare/v1.3.0...v1.4.0) (2026-12-11)
 
 * update .ignore to include reports directories ([4c3614b](https://github.com/sayuvi/sayuvi.dev/commit/4c3614b1f3098de129711be5f09850b75ce65993))
