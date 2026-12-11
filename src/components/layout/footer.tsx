@@ -15,7 +15,7 @@ export function Footer() {
             RSS
           </a>
         </nav>
-        <span>Next.js · Tailwind · shadcn/ui · GSAP</span>
+        <span>灯り · ソーニャと</span>
       </Container>
     </footer>
   );
