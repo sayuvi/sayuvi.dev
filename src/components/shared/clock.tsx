@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "cn";
 import { useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 
 interface ClockProps {
   tz: string;
@@ -20,7 +20,7 @@ export function Clock({ tz, label, className }: ClockProps) {
   const time = useSyncExternalStore(
     subscribe,
     () =>
-      new Intl.DateTimeFormat("ha-JP", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(
+      new Intl.DateTimeFormat("ja-JP", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(
         new Date(),
       ),
     () => "--:--",
