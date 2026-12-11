@@ -10,15 +10,17 @@ COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json bunfig.toml bun.lock* ./
+COPY package.json bun.lock* ./
 RUN --mount=type=cache,target=/root/.bun/install/cache \
-    if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
+    if [ -f bun.lock ]; then bun install --frozen-lockfile --ignore-scripts; else bun install --ignore-scripts; fi
 
 FROM base AS build
 ENV NEXT_TELEMETRY_DISABLED=1
+ARG SITE_URL=https://sayuvi.dev
+ENV SITE_URL=${SITE_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN bun run build
+RUN mkdir -p content/reports public/reports && bun run build
 
 FROM node:${NODE_VERSION}-alpine AS runner
 WORKDIR /app
@@ -28,6 +30,7 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0
 
 COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/content ./content
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 
