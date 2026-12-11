@@ -1,4 +1,4 @@
-export type ProjectKind = "Security" | "Embedded" | "Software" | "Games";
+export type ProjectKind = "Security" | "Embedded" | "Software" | "Games" | "Web";
 export type ProjectStatus = "Live" | "In progress" | "Prototype" | "Concept";
 
 export interface Project {
