@@ -15,12 +15,12 @@ import { cn } from "@/lib/utils";
 
 type NavItem =
   | { kind: "section"; id: string; label: string }
-  | { kind: "route"; id: string; label: string; href: string; kanji: string };
+  | { kind: "route"; id: string; label: string; href: string };
 
 const ITEMS: readonly NavItem[] = [
   { kind: "section", id: "about", label: "About" },
   { kind: "section", id: "projects", label: "Projects" },
-  { kind: "route", id: "reports", label: "Reports", href: "/reports", kanji: "報" },
+  { kind: "route", id: "reports", label: "Reports", href: "/reports" },
   { kind: "section", id: "stack", label: "Stack" },
   { kind: "section", id: "contact", label: "Contact" },
 ];
@@ -107,9 +107,6 @@ export function Nav() {
                     current ? "text-background" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <span aria-hidden className="mr-1 font-serif">
-                    {item.kanji}
-                  </span>
                   {item.label}
                 </Link>
               );
