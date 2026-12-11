@@ -27,7 +27,7 @@ jobs:
         run: biome ci --reporter=github .
 
   checks:
-    name: Types and tests
+    name: Types, reports and tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -53,19 +53,17 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Audit
-        run: bun audit --audit-level=high
+        run: bun run audit
         continue-on-error: true
 
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Test
-        run: |
-          if jq -e '.scripts.test' package.json > /dev/null; then
-            bun run test
-          else
-            echo "No test script in package.json, skipping"
-          fi
+      - name: Reports check
+        run: bun run reports:check
+
+      - name: Tests
+        run: bun run test
 
   build:
     name: Build
