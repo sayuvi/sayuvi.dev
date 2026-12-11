@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { buildCsp } from "./src/lib/security/csp";
+
+const development = process.env.NODE_ENV === "development";
 
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: buildCsp(development) },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -29,25 +33,22 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  allowedDevOrigins: ["http://192.168.88.252:3000"],
   agentRules: false,
-  experimental: {
-    agentUpgrade: false,
-  },
   reactStrictMode: true,
-  poweredByHeader: false,
-  productionBrowserSourceMaps: false,
-  allowedDevOrigins: ["192.168.88.252"],
   cacheComponents: true,
   partialPrefetching: true,
-  reactCompiler: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  experimental: { sri: { algorithm: "sha256" }, agentUpgrade: false },
+  outputFileTracingIncludes: {
+    "/reports/**": [
+      "./content/reports/**/*",
+      "./public/reports/**/*",
+      "./node_modules/@fontsource/onest/files/onest-{latin,cyrillic}-600-normal.woff",
+      "./node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff",
+    ],
   },
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
