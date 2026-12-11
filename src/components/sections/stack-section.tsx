@@ -20,8 +20,7 @@ export function StackSection() {
               Languages I write, tools I trust.
             </h2>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              Low level first: C/C++ and Rust for firmware and security tooling, TypeScript and Python for
-              everything around them.
+              Building low-level systems and security utilities with C, C++ and Rust. Shipping web apps and scripts with TypeScript and Python.
             </p>
           </Reveal>
         </div>
