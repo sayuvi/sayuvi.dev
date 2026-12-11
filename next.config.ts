@@ -33,7 +33,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  allowedDevOrigins: ["http://192.168.88.252:3000"],
   agentRules: false,
   reactStrictMode: true,
   cacheComponents: true,
