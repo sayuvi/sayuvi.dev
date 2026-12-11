@@ -20,7 +20,8 @@ export function StackSection() {
               Languages I write, tools I trust.
             </h2>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              Building low-level systems and security utilities with C, C++ and Rust. Shipping web apps and scripts with TypeScript and Python.
+              Building low-level systems and security utilities with C, C++ and Rust. Shipping web apps and
+              scripts with TypeScript and Python.
             </p>
           </Reveal>
         </div>
