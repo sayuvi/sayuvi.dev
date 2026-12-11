@@ -62,7 +62,7 @@ export function Nav() {
         alt="sayuvi logo"
         width={28}
         height={28}
-        className="grid size-7 place-items-center rounded-md"
+        className="size-7 object-cover rounded-md"
       />
       {profile.handle}
     </>
