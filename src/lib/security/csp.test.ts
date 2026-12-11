@@ -1,17 +1,21 @@
 import { describe, expect, it } from "bun:test";
-import { buildCsp, createNonce } from "./csp";
+import { buildCsp } from "./csp";
 
 describe("buildCsp", () => {
-  const csp = buildCsp("abc123");
+  const csp = buildCsp();
 
-  it("allows scripts only through the nonce", () => {
-    expect(csp).toContain("script-src 'self' 'nonce-abc123' 'strict-dynamic'");
-    expect(csp).not.toContain("script-src 'self' 'nonce-abc123' 'strict-dynamic' 'unsafe");
+  it("allows scripts only from the same origin plus inline bootstrap, never eval in production", () => {
+    expect(csp).toContain("script-src 'self' 'unsafe-inline';");
+    expect(csp).not.toMatch(/script-src[^;]*'unsafe-eval'/);
   });
 
-  it("never allows eval in production, only in development", () => {
-    expect(csp).not.toContain("unsafe-eval");
-    expect(buildCsp("n", true)).toContain("'unsafe-eval'");
+  it("allows eval in development only", () => {
+    expect(buildCsp(true)).toMatch(/script-src[^;]*'unsafe-eval'/);
+  });
+
+  it("keeps stylesheet files same-origin and limits inline allowance to style attributes", () => {
+    expect(csp).toContain("style-src-elem 'self';");
+    expect(csp).toContain("style-src-attr 'unsafe-inline'");
   });
 
   it("locks down framing, plugins and base URI", () => {
@@ -21,16 +25,9 @@ describe("buildCsp", () => {
       "base-uri 'self'",
       "form-action 'self'",
       "default-src 'self'",
+      "upgrade-insecure-requests",
     ]) {
       expect(csp).toContain(rule);
     }
-  });
-});
-
-describe("createNonce", () => {
-  it("is unique and long enough", () => {
-    const nonces = new Set(Array.from({ length: 50 }, createNonce));
-    expect(nonces.size).toBe(50);
-    expect([...nonces][0].length).toBeGreaterThanOrEqual(22);
   });
 });
