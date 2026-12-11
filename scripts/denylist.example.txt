@@ -1,0 +1,8 @@
+# Words that must never reach the public site, one per line. Case-insensitive substring match.
+# Copy this file to denylist.txt (it is git-ignored) and put your own names, places, hostnames and
+# usernames there. Do not commit real values: this example stays generic on purpose.
+your-real-first-name
+your-real-surname
+your-city
+your-street-or-school
+your-home-hostname
