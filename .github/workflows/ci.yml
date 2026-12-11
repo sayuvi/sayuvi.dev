@@ -24,7 +24,7 @@ jobs:
       - uses: biomejs/setup-biome@v2
 
       - name: Biome CI
-        run: biome ci --reporter=github .
+        run: bun run lint
 
   checks:
     name: Types, reports and tests
