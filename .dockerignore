@@ -11,3 +11,8 @@ docker-compose.yml
 .dockerignore
 *.md
 !README.md
+
+!content/reports
+!content/reports/**
+!public/reports
+!public/reports/**
