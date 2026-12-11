@@ -10,7 +10,7 @@ import { languages, toolGroups } from "@/content/stack";
 export function StackSection() {
   return (
     <section id="stack" className="relative overflow-clip border-t border-border py-20 md:py-32">
-      <div className="cell-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,transparent)]" />
+      <div className="cell-grid pointer-events-none absolute inset-0 mask-[linear-gradient(to_bottom,transparent,#000_30%,transparent)]" />
 
       <Container className="relative">
         <div className={sectionGrid}>
