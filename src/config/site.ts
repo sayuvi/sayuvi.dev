@@ -1,8 +1,10 @@
+const FALLBACK = process.env.NODE_ENV === "production" ? "https://sayuvi.dev" : "http://localhost:3000";
+
 function resolveSiteUrl(): URL {
   try {
-    return new URL(process.env.SITE_URL ?? "http://localhost:3000");
+    return new URL(process.env.SITE_URL ?? FALLBACK);
   } catch {
-    return new URL("http://localhost:3000");
+    return new URL(FALLBACK);
   }
 }
 
