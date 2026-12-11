@@ -38,7 +38,7 @@ export default {
       },
     ],
     ...(isMain ? [["@semantic-release/changelog", { changelogFile: "CHANGELOG.md" }]] : []),
-    ["@semantic-release/npm", { npmPublish: false }],
+
     ...(isMain
       ? [
           [
